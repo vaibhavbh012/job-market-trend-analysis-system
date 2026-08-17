@@ -77,9 +77,10 @@ model_info_path = os.path.join(DEPLOYMENT_DIR, "model_info.json")
 bundle_path = os.path.join(DEPLOYMENT_DIR, "salary_model_bundle.pkl")
 rec_path = os.path.join(DEPLOYMENT_DIR, "recommendation_data.pkl")
 demand_path = os.path.join(DEPLOYMENT_DIR, "skill_demand_data.pkl")
+model_json_path = os.path.join(DEPLOYMENT_DIR, "salary_model.json")
 
 # Verify all files exist
-for path in [categories_path, model_info_path, bundle_path, rec_path, demand_path]:
+for path in [categories_path, model_info_path, bundle_path, rec_path, demand_path, model_json_path]:
     if not os.path.exists(path):
         raise FileNotFoundError(f"Required model asset not found: {path}")
 
@@ -98,12 +99,15 @@ with open(model_info_path, "r") as f:
 # Load machine learning models
 print("Loading salary model bundle...")
 bundle = joblib.load(bundle_path)
-model = bundle["model"]
 title_tfidf = bundle["title_tfidf"]
 top_100_skills = bundle["top_100_skills"]
 category_columns = bundle["category_columns"]
 numeric_features = bundle["numeric_features"]
-print("Salary model bundle loaded successfully.")
+
+from xgboost import XGBRegressor
+model = XGBRegressor()
+model.load_model(model_json_path)
+print("Salary model loaded successfully from JSON.")
 
 print("Loading recommendation and skill demand datasets...")
 df_rec = joblib.load(rec_path)

@@ -1,0 +1,11 @@
+{
+    "model_name": "XGBoost Salary Prediction Model",
+    "target": "Annual Salary",
+    "target_transformation": "log1p",
+    "r2_score": 0.6046,
+    "mae": 233693.93,
+    "rmse": 452817.58,
+    "mape": 50.42,
+    "tolerance_accuracy_30": 61.73,
+    "tolerance_accuracy_50": 81.9
+}
